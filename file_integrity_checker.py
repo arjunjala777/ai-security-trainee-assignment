@@ -10,11 +10,11 @@ procert=   psutil.Process(  os.getpid())
 def md5(fname):
     
     hashet_md5 =    hashlib.md5()
-     try:
+    try:
         
         with open(fname, "rb") as fil :
             chunk_size =  4096
-              while  chunk := fil.read(chunk_size):
+            while  chunk := fil.read(chunk_size):
                     hashet_md5.update(chunk)
         return hashet_md5.hexdigest()
     except   PermissionError:
@@ -24,10 +24,10 @@ def md5(fname):
     
 
 
-    except IOError   as el
+    except IOError   as el:
          print(f"I/O error({el.errno})  for   file {fname}: {el.strerror} ", flush=  True)
-    except Exception as  el 
-       print(f"Error  404 file {fname}: {e}", flush=  True)
+    except Exception as  el: 
+       print(f"Error  404 file {fname}: {el}", flush=  True)
     return None
 
 
@@ -50,26 +50,26 @@ def walkithashes(directory, hash_file_path):
 
        
     initiage = memousage()  
-     print(f"Initial memory usage:  {initiage:.2f} MB")
+    print(f"Initial memory usage:  {initiage:.2f} MB")
 
 
-statime = time.time()  
+    statime = time.time()  
 
 
     
     try:
-             with open(hash_file_path, 'r') as hash_file:                              with open(hash_file_path, 'r') as hash_file:
+        with open(hash_file_path, 'r') as hash_file:
             for line in hash_file:
-                hash_set.add(line.strip())
+                haset.add(line.strip())
     except Exception as  e:              
         print(f"Error loading hash file:  {e}", flush=True)
         return
 
     
     for rootshe,   direc,  fils in  os.walk(directory):
-        total_files += len(fils)
+        totiles += len(fils)
 
-    print(f"Total files to be scanned: {total_files}")
+    print(f"Total files to be scanned: {totiles}")
 
     
     for rootshe, direc, fils in os.walk(directory):
@@ -84,25 +84,25 @@ statime = time.time()
             file_path = os.path.join(rootshe, name)
             file_hash = md5(file_path)
 
-            if file_hash  in   hash_set:
+            if file_hash  in   haset:
                 print(f"\033[91mHash   match  found for   {file_path}\033[0m", flush= True)
                 found_match = True  
 
             
-            files_processed += 1
-             if files_processed % 10 == 0:  
+            procfiles += 1
+            if procfiles % 10 == 0:  
                  
-                 print(f"\rProcessed {files_processed} files...", flush= True)
+                 print(f"\rProcessed {procfiles} files...", flush= True)
 
     
 
     end_time = time.time() 
     
-    elapsed_time = end_time - start_time  
+    elapsed_time = end_time - statime  
 
     
-    print(f"\nFinished   processing.  Total files  processed: {files_processed}")
-    print(f"Number  of ashes used  for c omparison: {len(hash_set)}")
+    print(f"\nFinished   processing.  Total files  processed: {procfiles}")
+    print(f"Number  of ashes used  for c omparison: {len(haset)}")
     print(f"Time taken: {elapsed_time:.2f} seconds")
 
     if not found_match:  
@@ -118,7 +118,7 @@ if __name__ == "__main__":
         hash_file_path = sys.argv[2]
        
         MEMORY_THRESHOLD_MB = 300  
-        walk_and_check_hashes(directory_to_scan, hash_file_path)
+        walkithashes(directory_to_scan, hash_file_path)
 
 
 

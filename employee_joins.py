@@ -1,15 +1,15 @@
 
 import sqlite3
 
-conneion =  sqlite3.connect(" :memory:")
+conneion =  sqlite3.connect(":memory:")
 
-targetcursor = connection.cursor()
+targetcursor = conneion.cursor()
 
 
 targetcursor.execute("PRAGMA foreign_keys = ON")
 
 
-targetcursor.execute("CREATE   TABLE  departments ("
+targetcursor.execute("CREATE   TABLE  departments (id INTEGER PRIMARY KEY,"
     
     
     "name  TEXT   NOT NULL ," 
@@ -105,7 +105,7 @@ projects= [
 ]
 
 
-  targetcursor.executemany(
+targetcursor.executemany(
    
     "INSERT   INTO  projects (title, employee_id)   VALUES (?, ?)", projects
 )
@@ -124,13 +124,13 @@ targetcursor.execute("""
 
 
 
- for row  in targetcursor.fetchall():
+for row  in targetcursor.fetchall():
     
 
     print(f"{row[0]}  ({row[1]}) - Department: {row[2]}")
 
 
- print("\n====ALL Departments (LEFT JOIN)======")
+print("\n====ALL Departments (LEFT JOIN)======")
 
 targetcursor.execute("""
     SELECT d.name    AS  department, d.location, e.name   AS employee,  e.role
@@ -141,11 +141,11 @@ targetcursor.execute("""
 
 
 
-  for row in targetcursor.fetchall():
+for row in targetcursor.fetchall():
     
    employee_name = row[2] if row[2] else "No employees   assigned"
     
-    print(f"Department: {row[0]} ({row[1]}) - Employee: {employee_name}")
+   print(f"Department: {row[0]} ({row[1]}) - Employee: {employee_name}")
 
 
 print("\n===ALL  Employees and   their  Projects=== ")
@@ -153,14 +153,15 @@ print("\n===ALL  Employees and   their  Projects=== ")
 targetcursor.execute("SELECT   e.name  AS employee ,   e.role,  p.title FROM employees e LEFT JOIN projects p ON e.id  =  p.employee_id " )
 
 
-  for row   in targetcursor.fetchall():
+for row   in targetcursor.fetchall():
     
     project_name = row[2]  if   row[2] else "No   Project found"
    
-     print(f"Employee: {row[0]} Role: {row[1]} Project: {project_name}")
+    print(f"Employee: {row[0]} Role: {row[1]} Project: {project_name}")
 
 
 print(" \n==== Employees   Who  Arent Project   Leads==== ")
+targetcursor.execute("SELECT e.name, e.role FROM employees e LEFT JOIN projects p ON e.id = p.employee_id WHERE p.employee_id IS NULL")
 
 
 for row  in   targetcursor.fetchall():
@@ -193,4 +194,4 @@ for row   in targetcursor.fetchall():
     print(f"Project: {row[0]} | Lead: {row[1]} ({row[2]}) | Department: {row[3]}")
 
 
-connection.close()
+conneion.close()
